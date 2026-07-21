@@ -86,3 +86,20 @@ To publish the application to a GitLab registry, follow these steps:
    npm publish
    ```
    This will publish the package to your GitLab registry.
+
+## Contenerization
+
+```bash
+# build app
+npm run build
+# build image
+docker build -t olympic-participation-tracker .
+# check image file creation
+docker image ls
+# launch app in container on port 80
+docker run -p 80:80 -d olympic-participation-tracker
+# or use 
+docker compose up
+
+# access the application on http://localhost
+```

@@ -1,0 +1,6 @@
+.angular/
+.vscode/
+.editorconfig
+.gitignore
+k8s
+node_modules/
