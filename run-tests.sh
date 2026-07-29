@@ -22,8 +22,7 @@ fi
 rm -rf "$TEST_FOLDER"
 mv "./$COVERAGE_FOLDER" "$TEST_FOLDER"
 
-if [ -f "$COVERAGE_FOLDER/index.html" ]; then
-else
+if ! [ -f "$TEST_FOLDER/index.html" ]; then
   echo "Erreur Lors de la récupération du rapport"
   exit 1
 fi
