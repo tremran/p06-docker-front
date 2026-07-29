@@ -6,10 +6,19 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-java@v5
+        if: ${{ github.repository == 'grecoriz/p06-docker-back'}}
         with:
           distribution: 'temurin' # See 'Supported distributions' for available options
           java-version: '21'
       - uses: actions/setup-node@v7
+        if: ${{ github.repository == 'grecoriz/p06-docker-front'}}
         with:
           node-version: '20'
       - run: ./run-tests.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: code-coverage-report
+
+          # A file, directory or wildcard pattern that describes what to upload
+          # Required.
+          path: test-results

@@ -26,4 +26,3 @@ if ! [ -f "$TEST_FOLDER/index.html" ]; then
   echo "Erreur Lors de la récupération du rapport"
   exit 1
 fi
-# mv $COVERAGE_FOLDER/*.xml test-results
