@@ -11,15 +11,15 @@ jobs:
           distribution: 'temurin' # See 'Supported distributions' for available options
           java-version: '21'
           env:
-            COVERAGE_FOLDER: coverage/olympic-games-starter/
-            TEST_FOLDER: test-results
+            CI_COVERAGE_FOLDER: coverage/olympic-games-starter/
+            CI_TEST_FOLDER: test-results
       - uses: actions/setup-node@v7
         if: ${{ github.repository == 'grecoriz/p06-docker-front'}}
         with:
           node-version: '20'
           env:
-            COVERAGE_FOLDER: coverage/olympic-games-starter/
-            TEST_FOLDER: test-results
+            CI_COVERAGE_FOLDER: coverage/olympic-games-starter/
+            CI_TEST_FOLDER: test-results
       - run: ./run-tests.sh
       - uses: actions/upload-artifact@v7
         with:
