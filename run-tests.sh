@@ -1,8 +1,8 @@
 #!/bin/bash
 set -e # Termine immédiatement si une commande s'arrête avec un code de retour non nul.
 
-COVERAGE_FOLDER=coverage/olympic-games-starter/
-TEST_FOLDER=test-results
+COVERAGE_FOLDER="${CI_COVERAGE_FOLDER:-coverage/olympic-games-starter/}"
+TEST_FOLDER="${CI_TEST_FOLDER:-test-results}"
 
 npm install
 npm run build
