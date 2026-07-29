@@ -3,6 +3,14 @@ on: [push]
 jobs:
   run-tests:
     runs-on: ubuntu-latest
+    env:
+      if: ${{ github.repository == 'grecoriz/p06-docker-back'}}
+      - CI_COVERAGE_FOLDER: build/test-results/test/
+      - CI_TEST_FOLDER: test-results
+    env:
+      if: ${{ github.repository == 'grecoriz/p06-docker-front'}}
+      - CI_COVERAGE_FOLDER: coverage/olympic-games-starter/
+      - CI_TEST_FOLDER: test-results
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-java@v5
@@ -10,16 +18,10 @@ jobs:
         with:
           distribution: 'temurin' # See 'Supported distributions' for available options
           java-version: '21'
-          env:
-            CI_COVERAGE_FOLDER: coverage/olympic-games-starter/
-            CI_TEST_FOLDER: test-results
       - uses: actions/setup-node@v7
         if: ${{ github.repository == 'grecoriz/p06-docker-front'}}
         with:
           node-version: '20'
-          env:
-            CI_COVERAGE_FOLDER: coverage/olympic-games-starter/
-            CI_TEST_FOLDER: test-results
       - run: ./run-tests.sh
       - uses: actions/upload-artifact@v7
         with:
