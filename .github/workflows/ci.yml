@@ -11,25 +11,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Set env for back repository
-        if: ${{ github.repository == 'grecoriz/p06-docker-back' }}
+        if: ${{ github.repository == 'tremran/p06-docker-back' }}
         run: |
           echo "CI_COVERAGE_FOLDER=build/test-results/test/" >> "$GITHUB_ENV"
           echo "CI_TEST_FOLDER=test-results" >> "$GITHUB_ENV"
 
       - name: Set env for front repository
-        if: ${{ github.repository == 'grecoriz/p06-docker-front' }}
+        if: ${{ github.repository == 'tremran/p06-docker-front' }}
         run: |
           echo "CI_COVERAGE_FOLDER=coverage/olympic-games-starter/" >> "$GITHUB_ENV"
           echo "CI_TEST_FOLDER=test-results" >> "$GITHUB_ENV"
 
       - uses: actions/setup-java@v4
-        if: ${{ github.repository == 'grecoriz/p06-docker-back' }}
+        if: ${{ github.repository == 'tremran/p06-docker-back' }}
         with:
           distribution: temurin
           java-version: '21'
 
       - uses: actions/setup-node@v4
-        if: ${{ github.repository == 'grecoriz/p06-docker-front' }}
+        if: ${{ github.repository == 'tremran/p06-docker-front' }}
         with:
           node-version: '20'
           cache: npm
