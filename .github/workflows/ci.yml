@@ -83,7 +83,7 @@ jobs:
     needs: build
     if: ${{ github.ref == 'refs/heads/main' }}
     permissions:
-      contents: write
+      contents: write  # Nécessaire pour créer une release et un tag
       issues: write
       pull-requests: write
     steps:
