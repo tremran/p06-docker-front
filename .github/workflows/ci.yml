@@ -5,7 +5,12 @@ on:
     branches:
       - main
       - develop
-      - ci-tests
+
+  pull_request:
+    types:
+      - opened
+    branches:
+      - 'main/**'
 
 jobs:
   run-tests:
